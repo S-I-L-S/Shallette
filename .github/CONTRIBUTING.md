@@ -1,5 +1,7 @@
 # Contributing to Shallette
 
-The public contribution workflow will be enabled after the repository contains reviewed source code and its license is confirmed.
+Make changes on a topic branch and open a pull request. Describe the problem and the platforms you tested. Include the commands a reviewer can run in a clean checkout. State when a change has only been cross-compiled.
 
-For now, please do not submit copied upstream code, logos, screenshots, secrets, personal browser data, or binaries of unclear provenance. When source work begins, contributions should identify their origin and any third-party material they introduce.
+Use a separate, disposable profile when recording browser behaviour. Include only original media with no personal tabs, identifiers or credentials. Never commit runtime installations, virtual machine images, signing keys, local profiles or logs.
+
+Keep upstream notices intact. For third-party code, identify the project, version, source location and applicable license. Report sensitive problems according to the [security policy](SECURITY.md).

@@ -1,0 +1,12 @@
+# Private source checkouts, profiles, test VMs and all build products.
+/.lab/
+/dist/
+/build/
+.zig-cache/
+__pycache__/
+*.pyc
+
+# Local art references and unused drafts.
+/assets/logo/fullbody.webp
+/assets/logo/portrait.webp
+/assets/logo/shallette-orange.png

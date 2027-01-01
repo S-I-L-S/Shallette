@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Shallette">
+  <path fill="#F76F53" fill-rule="evenodd" d="M14 36C-4 24-1 3 16 3Q21 3 27 8Q33 5 39 9C48-6 57 3 53 14C64 5 67 25 53 23C66 32 63 43 52 47Q57 61 29 63Q-12 58 14 36ZM46 14C40 4 53 4 46 14ZM49 19C57 11 61 20 49 19Z"/>
+  <path fill="#F2F0E3" d="M6 12Q17 0 30 14Q40 25 49 29Q59 33 60 37Q44 33 34 24Q16 4 6 12ZM7 21Q13 15 23 15Q9 22 13 31Q4 25 7 21ZM19 28L23 22L28 29L29 24L39 31L33 42Q20 47 18 36Z M15 40Q8 51 17 56Q3 51 15 40ZM43 34Q54 50 38 56Q45 48 43 34ZM26 60Q22 48 33 46ZM47 32L55 36L50 40Z"/>
+  <g fill="#F76F53"><circle cx="23" cy="32" r="2.6"/><circle cx="32" cy="34" r="2.7"/><path d="M23 39Q27 40 29 39Q26 43 23 39Z"/></g>
+  <path fill="none" stroke="#F76F53" stroke-width="1.5" stroke-linecap="round" d="M17 32Q19 38 26 34L28 34Q33 40 38 35"/>
+</svg>
