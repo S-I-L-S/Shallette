@@ -1,0 +1,32 @@
+# Cross build on Linux with Mozilla's clang-mingw and fxc2 toolchains.
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/../../obj-win
+mk_add_options MOZ_MAKE_FLAGS="-j4"
+ac_add_options --enable-application=browser
+ac_add_options --with-app-name=shallette
+ac_add_options --with-app-basename=Shallette
+ac_add_options --with-branding=browser/branding/release
+ac_add_options --with-distribution-id=org.sils.shallette
+ac_add_options --with-l10n-base="$topsrcdir/browser/locales"
+ac_add_options --target=x86_64-pc-windows-gnu
+ac_add_options --with-toolchain-prefix=x86_64-w64-mingw32-
+ac_add_options --enable-bootstrap=-sccache,-vs
+ac_add_options --disable-debug
+ac_add_options --disable-debug-symbols
+ac_add_options --disable-tests
+ac_add_options --disable-crashreporter
+ac_add_options --disable-updater
+ac_add_options --disable-lto
+ac_add_options --disable-warnings-as-errors
+ac_add_options --disable-webrtc
+ac_add_options --disable-default-browser-agent
+ac_add_options --disable-notification-server
+ac_add_options --enable-optimize="-O2"
+export ZEN_FIREFOX_VERSION=162.0.2
+export MOZ_APP_BASENAME=Shallette
+HOST_CC="$MOZ_FETCHES_DIR/clang/bin/clang"
+HOST_CXX="$MOZ_FETCHES_DIR/clang/bin/clang++"
+CC="$MOZ_FETCHES_DIR/clang/bin/x86_64-w64-mingw32-clang"
+CXX="$MOZ_FETCHES_DIR/clang/bin/x86_64-w64-mingw32-clang++"
+CFLAGS="$CFLAGS -include _mingw.h"
+CXXFLAGS="$CXXFLAGS -fms-extensions -include _mingw.h"
+mk_add_options "export PATH=$MOZ_FETCHES_DIR/clang/bin:$MOZ_FETCHES_DIR/fxc2/bin:$PATH"

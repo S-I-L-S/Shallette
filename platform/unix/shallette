@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+umask 077
+launcher=$0
+# Resolve relative as well as absolute package-manager links on BSD and Linux.
+while [ -L "$launcher" ]; do
+    link=$(readlink "$launcher")
+    case $link in
+        /*) launcher=$link ;;
+        *) launcher=$(dirname "$launcher")/$link ;;
+    esac
+done
+here=$(CDPATH='' cd -P "$(dirname "$launcher")" && pwd)
+profile="${SHALLETTE_PROFILE:-${XDG_DATA_HOME:-$HOME/.local/share}/shallette/default}"
+mkdir -p "$profile"
+export MOZ_APP_LAUNCHER="$here/shallette"
+exec "$here/lib/shallette-bin" -app "$here/lib/browser/application.ini" -profile "$profile" "$@"

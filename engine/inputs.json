@@ -1,0 +1,19 @@
+{
+  "1.28b": {
+    "zen.installer-arm64.exe": "55fcdef99c91655508675b41ddc75380a1632547b12ace12a1c3d007b2ce42ef",
+    "zen.installer.exe": "5f29eb21ebc749bda9d576b6dc0145c1218dab2ce83c2410ac7c06fff45c2f17",
+    "zen.linux-aarch64.tar.xz": "0282a73d9cc1d98a2caedfa7761d0925d90fa86607f414a04480a06fa124fb5c",
+    "zen.linux-x86_64.tar.xz": "40c8bf8ca5027dec36fdaaacf455b773d1957685e8b5c620f2f5c3e15c596da4",
+    "zen.macos-universal.dmg": "16a9a3919fc8c57df82044066099a216dc8d27662caeec238f977e8c39810958",
+    "zen.source.tar.zst": "6063b21ca6abb3e8ef986ddd30300f9d487be264b5646d0fb24658bebaf89af0"
+  },
+  "1.27b": {
+    "zen.linux-x86_64.tar.xz": "c712dcead842fa7273be1d4d7b3e03919d9fb28235b5dda9be0dfe7955737133"
+  },
+  "1.23b": {
+    "zen.linux-x86_64.tar.xz": "9ad79f50f52a60b85f1a0787de227235934ea0bd994f79b739fa806081b3fcf0"
+  },
+  "1.21.9b": {
+    "zen.linux-x86_64.tar.xz": "f83b1467c421a2d0d53eebd2c24c747b1836f02a0d043dd8b8862392adbf6e01"
+  }
+}
