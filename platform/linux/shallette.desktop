@@ -1,0 +1,29 @@
+[Desktop Entry]
+Type=Application
+Name=Shallette
+GenericName=Web Browser
+GenericName[ru]=Веб-браузер
+GenericName[uk]=Веббраузер
+Comment=Browse the web with tabs grouped into workspaces
+Comment[ru]=Группируйте вкладки по рабочим пространствам
+Comment[uk]=Групуйте вкладки в робочих просторах
+Exec=shallette %u
+Icon=shallette
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
+StartupWMClass=shallette-default
+Actions=new-window;private-window;
+
+[Desktop Action new-window]
+Name=New Window
+Name[ru]=Новое окно
+Name[uk]=Нове вікно
+Exec=shallette -new-window
+
+[Desktop Action private-window]
+Name=New Private Window
+Name[ru]=Новое приватное окно
+Name[uk]=Нове приватне вікно
+Exec=shallette -private-window

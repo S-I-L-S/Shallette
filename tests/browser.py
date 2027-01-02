@@ -9,11 +9,10 @@ import os
 from pathlib import Path
 import socket
 import subprocess
+import sys
 import tempfile
 import threading
 import time
-
-
 
 class Page(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -98,8 +97,12 @@ def session(exe, ini, profile):
                                      'user_pref("zen.welcome-screen.seen", true);\n'
                                      'user_pref("browser.shell.checkDefaultBrowser", false);\n',
                                      encoding="utf8")
-    env = dict(os.environ, MOZ_HEADLESS="1", MOZ_HEADLESS_WIDTH="1440",
-               MOZ_HEADLESS_HEIGHT="940", MOZ_REMOTE_ALLOW_SYSTEM_ACCESS="1")
+    env = dict(os.environ, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS="1")
+    if sys.platform.startswith("haiku") or env.get("SHALLETTE_HEADED") == "1":
+        # Haiku's Gecko widget backend requires the real app_server.
+        env.pop("MOZ_HEADLESS", None)
+    else:
+        env.update(MOZ_HEADLESS="1", MOZ_HEADLESS_WIDTH="1440", MOZ_HEADLESS_HEIGHT="940")
     cmd = [str(exe)]
     if ini:
         cmd += ["-app", str(ini)]

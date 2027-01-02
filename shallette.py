@@ -8,7 +8,7 @@ import shutil
 import tempfile
 import zipfile
 
-from engine import ports
+from engine import macos, ports
 from engine.brand import ICONS, ROOT, transform
 from engine.identity import BASE, VERSION
 from engine.omni import open_omni
@@ -18,6 +18,7 @@ from engine.omni import open_omni
 DESKTOP_ID = "{ec8030f7-c20a-464f-9b0e-13a3a9e97384}"
 SKIP = {
     "firefox", "Firefox", "firefox-bin", "firefox-esr", "firefox153",
+    "Assets.car", "document.icns", "firefox.icns",
     "AppRun", "usr", ".DirIcon", "zen.desktop", "zen.png", "zen", "zen-bin",
     "application.ini", "browser", "omni.ja", "icons", "precomplete", "removed-files",
     "maintenanceservice.exe", "maintenanceservice_installer.exe", "updater.exe",
@@ -91,7 +92,12 @@ def copy_runtime(runtime, target):
     return browser
 
 
-def build(runtime, out, windows_exe=None, frontend=None):
+def build(runtime, out, windows_exe=None, frontend=None, mac_launcher=None):
+    bundle = runtime if (runtime / "Contents/MacOS/zen").is_file() else None
+    if bundle:
+        if not mac_launcher or frontend or windows_exe:
+            raise ValueError("Supply only --mac-launcher for a macOS app bundle")
+        runtime = bundle / "Contents/Resources"
     platform, build_id = platform_info(runtime)
     info = read_ini(runtime / "application.ini")["App"]
     if frontend:
@@ -110,9 +116,14 @@ def build(runtime, out, windows_exe=None, frontend=None):
     windows = (runtime / "zen.exe").is_file()
     if windows and not windows_exe:
         raise ValueError("Provide the Windows launcher compiled from platform/windows")
-    lib = out / ("runtime" if windows else "lib")
+    if bundle:
+        lib = macos.bundle(bundle, out, mac_launcher)
+    else:
+        lib = out / ("runtime" if windows else "lib")
     browser = copy_runtime(runtime, lib)
-    if windows:
+    if bundle:
+        macos.icons(lib)
+    elif windows:
         shutil.copy2(windows_exe, out / "Shallette.exe")
         tiles = browser / "VisualElements"
         tiles.mkdir()
@@ -133,7 +144,8 @@ def build(runtime, out, windows_exe=None, frontend=None):
     else:
         rewrite(runtime / "omni.ja", lib / "omni.ja")
         rewrite(runtime / "browser/omni.ja", browser / "omni.ja")
-    shutil.copyfile(ICONS / "default256.png", out / "shallette.png")
+    if not bundle:
+        shutil.copyfile(ICONS / "default256.png", out / "shallette.png")
 
 
 def main():
@@ -141,6 +153,7 @@ def main():
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--windows-launcher", type=Path)
+    parser.add_argument("--mac-launcher", type=Path)
     parser.add_argument("--frontend", type=Path, help="Use matching desktop archives with a local native Gecko runtime")
     args = parser.parse_args()
     out = args.build.resolve()
@@ -150,7 +163,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         stage = Path(tmp) / "package"
         stage.mkdir()
-        build(args.runtime.resolve(), stage, args.windows_launcher, args.frontend)
+        build(args.runtime.resolve(), stage, args.windows_launcher, args.frontend, args.mac_launcher)
         stage.rename(out)
     print(out)
 
